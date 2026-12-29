@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'github' => [
+        'token' => env('GITHUB_TOKEN'),
+        'repositorio' => env('GITHUB_REPOSITORIO'),
+    ],
+
 ];
