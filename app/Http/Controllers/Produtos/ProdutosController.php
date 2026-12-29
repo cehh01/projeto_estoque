@@ -22,7 +22,13 @@ class ProdutosController extends Controller
 
     public function index(): View
     {
-        return view('produtos.index');
+        $return = [
+            'produtos' => $this->produto->doUsuario()->orderBy('nome')->pluck('nome', 'id'),
+            'categorias' => $this->categoria->pluck('nome', 'id'),
+            'status' => [1 => 'Ativo', 0 => 'Inativo'],
+        ];
+
+        return view('produtos.index', $return);
     }
 
     public function table_data(Request $request): JsonResponse
@@ -48,6 +54,18 @@ class ProdutosController extends Controller
                     ->orWhere('codigo', 'like', "%{$search}%")
                     ->orWhereRelation('categoria', 'nome', 'like', "%{$search}%");
             });
+        }
+
+        if ($request->filled('produto')) {
+            $linhas->where('id', $request->input('produto'));
+        }
+
+        if ($request->filled('categoria')) {
+            $linhas->where('categoria_id', $request->input('categoria'));
+        }
+
+        if ($request->filled('status')) {
+            $linhas->where('ativo', $request->input('status'));
         }
 
         $totalFiltered = $linhas->count();

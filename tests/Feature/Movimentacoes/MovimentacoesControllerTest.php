@@ -124,6 +124,31 @@ class MovimentacoesControllerTest extends TestCase
             ->assertJsonPath('data.0.produto', 'Cebola');
     }
 
+    public function test_product_filter_offers_only_products_of_logged_user(): void
+    {
+        $produto = Produto::factory()->create(['nome' => 'Cebola']);
+        Produto::factory()->create(['nome' => 'Produto alheio']);
+
+        $this->actingAs($produto->usuario)
+            ->get('/movimentacoes')
+            ->assertOk()
+            ->assertSee('Cebola')
+            ->assertDontSee('Produto alheio');
+    }
+
+    public function test_filters_movements_by_product(): void
+    {
+        $cebola = Produto::factory()->create(['nome' => 'Cebola']);
+        $tomate = Produto::factory()->for($cebola->usuario, 'usuario')->create(['nome' => 'Tomate']);
+        $cebola->movimentar(['tipo' => TipoMovimentacao::Entrada, 'quantidade' => 1]);
+        $tomate->movimentar(['tipo' => TipoMovimentacao::Entrada, 'quantidade' => 1]);
+
+        $resposta = $this->actingAs($cebola->usuario)->getJson("/movimentacoes/table_data?produto={$tomate->id}");
+
+        $resposta->assertOk();
+        $this->assertSame(['Tomate'], $resposta->json('data.*.produto'));
+    }
+
     #[DataProvider('filtros')]
     public function test_filters_movements_by_period_and_type(array $filtros, array $quantidades): void
     {
