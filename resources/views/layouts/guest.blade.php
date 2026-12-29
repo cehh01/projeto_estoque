@@ -1,30 +1,38 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+    <title>@yield('title', 'Controle de Estoque')</title>
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
-    <body class="font-sans text-gray-900 antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100 dark:bg-gray-900">
-            <div>
-                <a href="/">
-                    <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
-                </a>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="bg-body-secondary">
+
+    <div class="row g-0 min-vh-100 align-items-center justify-content-center p-3">
+
+        <main class="col-sm-10 col-md-7 col-lg-5 col-xl-4">
+
+            <div class="text-center mb-4">
+                <i class="bi bi-box-seam d-inline-block bg-primary text-white rounded-3 p-2 fs-1 lh-1 mb-2" aria-hidden="true"></i>
+                <h4 class="fw-bold mb-0">Controle de Estoque</h4>
             </div>
 
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white dark:bg-gray-800 shadow-md overflow-hidden sm:rounded-lg">
-                {{ $slot }}
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    @yield('content')
+                </div>
             </div>
-        </div>
-    </body>
+
+        </main>
+
+    </div>
+
+</body>
 </html>
