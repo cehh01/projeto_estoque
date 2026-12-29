@@ -28,4 +28,17 @@ class RegistrationTest extends TestCase
         $this->assertAuthenticated();
         $response->assertRedirect(route('dashboard', absolute: false));
     }
+
+    public function test_welcome_modal_is_shown_only_on_the_first_visit_after_registering(): void
+    {
+        $this->post('/register', [
+            'name' => 'Test User',
+            'email' => 'test@example.com',
+            'password' => 'password',
+            'password_confirmation' => 'password',
+        ]);
+
+        $this->get('/dashboard')->assertSee('id="boas-vindas"', false);
+        $this->get('/dashboard')->assertDontSee('id="boas-vindas"', false);
+    }
 }
