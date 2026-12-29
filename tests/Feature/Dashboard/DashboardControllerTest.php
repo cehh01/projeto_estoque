@@ -21,7 +21,7 @@ class DashboardControllerTest extends TestCase
             ->get('/dashboard')
             ->assertOk()
             ->assertViewHas('total_produtos', 4)
-            ->assertViewHas('estoque_baixo', 2)
+            ->assertViewHas('estoque_baixo', 1)
             ->assertViewHas('sem_estoque', 1);
     }
 
@@ -39,14 +39,14 @@ class DashboardControllerTest extends TestCase
             ->assertViewHas('movimentacoes_hoje', 1);
     }
 
-    public function test_lists_products_at_or_below_minimum_starting_with_lowest_balance(): void
+    public function test_lists_products_below_minimum_or_without_stock_starting_with_lowest_balance(): void
     {
         $user = $this->userComProdutos();
 
         $resposta = $this->actingAs($user)->getJson('/dashboard/table_data');
 
         $resposta->assertOk();
-        $this->assertSame(['Zerado', 'Baixo', 'No mínimo'], $resposta->json('data.*.nome'));
+        $this->assertSame(['Zerado', 'Baixo'], $resposta->json('data.*.nome'));
     }
 
     private function userComProdutos(): User
@@ -56,7 +56,7 @@ class DashboardControllerTest extends TestCase
         Produto::factory()->for($user, 'usuario')->create(['nome' => 'Normal', 'saldo_atual' => 5.001, 'estoque_minimo' => 5]);
         Produto::factory()->for($user, 'usuario')->create(['nome' => 'No mínimo', 'saldo_atual' => 5, 'estoque_minimo' => 5]);
         Produto::factory()->for($user, 'usuario')->create(['nome' => 'Baixo', 'saldo_atual' => 2, 'estoque_minimo' => 5]);
-        Produto::factory()->for($user, 'usuario')->create(['nome' => 'Zerado', 'saldo_atual' => 0, 'estoque_minimo' => 5]);
+        Produto::factory()->for($user, 'usuario')->create(['nome' => 'Zerado', 'saldo_atual' => 0, 'estoque_minimo' => 0]);
         Produto::factory()->for($user, 'usuario')->inativo()->create(['nome' => 'Inativo', 'saldo_atual' => 0]);
 
         return $user;

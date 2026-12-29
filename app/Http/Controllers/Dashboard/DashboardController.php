@@ -22,7 +22,7 @@ class DashboardController extends Controller
 
         $return = [
             'total_produtos' => $produtos->clone()->count(),
-            'estoque_baixo' => $produtos->clone()->whereColumn('saldo_atual', '<=', 'estoque_minimo')->where('saldo_atual', '>', 0)->count(),
+            'estoque_baixo' => $produtos->clone()->whereColumn('saldo_atual', '<', 'estoque_minimo')->where('saldo_atual', '>', 0)->count(),
             'sem_estoque' => $produtos->clone()->where('saldo_atual', 0)->count(),
             'movimentacoes_hoje' => $this->movimentacao->doUsuario()->whereToday('created_at')->count(),
         ];
@@ -39,7 +39,10 @@ class DashboardController extends Controller
             'estoque_minimo',
         ];
 
-        $linhas = $this->produto->doUsuario()->where('ativo', true)->whereColumn('saldo_atual', '<=', 'estoque_minimo');
+        $linhas = $this->produto->doUsuario()->where('ativo', true)->where(function ($query) {
+            $query->whereColumn('saldo_atual', '<', 'estoque_minimo')
+                ->orWhere('saldo_atual', 0);
+        });
 
         $totalData = $linhas->count();
 
