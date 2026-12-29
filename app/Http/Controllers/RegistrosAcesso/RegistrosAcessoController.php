@@ -37,11 +37,14 @@ class RegistrosAcessoController extends Controller
 
         $direction = $request->input('order.0.dir') === 'asc' ? 'asc' : 'desc';
 
-        $linhas = $linhas->orderBy('acessado_em', $direction)
-            ->orderBy('id', $direction)
-            ->offset(max($request->integer('start'), 0))
-            ->limit(min(max($request->integer('length', 10), 1), 100))
-            ->get();
+        $linhas->orderBy('acessado_em', $direction)->orderBy('id', $direction);
+
+        if ($request->integer('length') !== -1) {
+            $linhas->offset(max($request->integer('start'), 0))
+                ->limit(min(max($request->integer('length', 10), 1), 100));
+        }
+
+        $linhas = $linhas->get();
 
         $data = [];
 

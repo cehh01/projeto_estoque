@@ -17,7 +17,7 @@
 
     <div class="row g-0">
 
-        <aside class="col-lg-auto offcanvas-lg offcanvas-start sticky-lg-top d-flex flex-column vh-100 bg-dark text-white"
+        <aside class="col-lg-auto offcanvas-lg offcanvas-start sticky-lg-top d-flex d-print-none flex-column vh-100 bg-dark text-white"
             id="menu-lateral" tabindex="-1" aria-label="Menu">
 
             <div class="d-flex align-items-center gap-2 border-bottom border-light border-opacity-10 p-3">
@@ -52,13 +52,13 @@
         <div class="col-lg overflow-hidden">
 
             <header class="bg-white border-bottom px-4 py-3 d-flex flex-wrap align-items-center gap-3">
-                <button type="button" class="btn btn-outline-secondary d-lg-none" data-bs-toggle="offcanvas"
+                <button type="button" class="btn btn-outline-secondary d-lg-none d-print-none" data-bs-toggle="offcanvas"
                     data-bs-target="#menu-lateral" aria-controls="menu-lateral">
                     <i class="fa-solid fa-bars me-2" aria-hidden="true"></i>Menu
                 </button>
                 <h5 class="fw-bold mb-0 me-auto" id="pageTitle">@yield('page-title')</h5>
 
-                <div class="dropdown">
+                <div class="dropdown d-print-none">
                     <button type="button" class="btn btn-light btn-sm bg-light rounded-pill d-flex align-items-center gap-2 p-1 pe-3 dropdown-toggle"
                         data-bs-toggle="dropdown" aria-expanded="false" aria-label="Menu do usuário">
                         <i class="bi bi-person bg-primary-subtle text-primary rounded-circle p-1 fs-5 lh-1" aria-hidden="true"></i>

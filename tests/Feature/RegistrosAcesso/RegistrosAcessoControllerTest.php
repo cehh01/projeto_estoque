@@ -64,6 +64,23 @@ class RegistrosAcessoControllerTest extends TestCase
             ]);
     }
 
+    #[TestWith([10, 10], 'uma página')]
+    #[TestWith([-1, 12], 'todos')]
+    public function test_lists_requested_number_of_records(int $length, int $quantidade): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        for ($acesso = 1; $acesso <= 12; $acesso++) {
+            $this->get('/produtos');
+        }
+
+        $this->actingAs(User::factory()->admin()->create())
+            ->getJson("/registros_acesso/table_data?length={$length}")
+            ->assertOk()
+            ->assertJsonPath('recordsTotal', 12)
+            ->assertJsonCount($quantidade, 'data');
+    }
+
     public function test_registration_ignores_sent_admin_flag(): void
     {
         $this->post('/register', [
