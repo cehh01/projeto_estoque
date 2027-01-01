@@ -2,7 +2,7 @@
 
 Sistema web gratuito e simples para saber **o que você tem, o que entrou, o que saiu e o que está acabando**. Pensado para pequenos empreendedores e aberto a qualquer pessoa.
 
-### 🔗 [Acesse o sistema](https://controle-estoque-production-rwxsbb.laravel.cloud)
+### 🔗 [Acesse o sistema](https://controle-estoque.laravel.cloud/login)
 
 Crie uma conta gratuita para testar, pelo computador ou pelo celular.
 
