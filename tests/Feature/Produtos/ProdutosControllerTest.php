@@ -158,6 +158,36 @@ class ProdutosControllerTest extends TestCase
             ->assertJsonPath('data.0.nome', '&lt;b&gt;Cebola&lt;/b&gt;');
     }
 
+    public function test_product_filter_offers_only_products_of_logged_user(): void
+    {
+        $produto = Produto::factory()->create(['nome' => 'Cebola']);
+        Produto::factory()->create(['nome' => 'Produto alheio']);
+
+        $this->actingAs($produto->usuario)
+            ->get('/produtos')
+            ->assertOk()
+            ->assertSee('Cebola')
+            ->assertDontSee('Produto alheio');
+    }
+
+    public function test_filters_products_by_product_category_and_status(): void
+    {
+        $cebola = Produto::factory()->create(['nome' => 'Cebola']);
+        $suco = Produto::factory()->for($cebola->usuario, 'usuario')->inativo()->create(['nome' => 'Suco']);
+        $this->actingAs($cebola->usuario);
+
+        $filtros = [
+            'Cebola' => ["produto={$cebola->id}", "categoria={$cebola->categoria_id}", 'status=1'],
+            'Suco' => ["produto={$suco->id}", "categoria={$suco->categoria_id}", 'status=0'],
+        ];
+
+        foreach ($filtros as $nome => $consultas) {
+            foreach ($consultas as $consulta) {
+                $this->assertSame([$nome], $this->getJson("/produtos/table_data?{$consulta}")->json('data.*.nome'), $consulta);
+            }
+        }
+    }
+
     private function dados(array $dados = []): array
     {
         return [

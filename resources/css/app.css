@@ -1,5 +1,6 @@
 @import 'bootstrap/dist/css/bootstrap.min.css';
 @import 'datatables.net-bs5/css/dataTables.bootstrap5.min.css';
+@import 'datatables.net-buttons-bs5/css/buttons.bootstrap5.min.css';
 @import '@fortawesome/fontawesome-free/css/all.min.css';
 @import 'bootstrap-icons/font/bootstrap-icons.min.css';
 @import 'toastr/build/toastr.min.css';
@@ -41,4 +42,12 @@
 
 .badge {
     --bs-badge-font-size: 0.75rem;
+}
+
+@media print {
+    .dt-length,
+    .dt-buttons,
+    .dt-paging {
+        display: none;
+    }
 }

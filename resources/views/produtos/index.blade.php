@@ -5,6 +5,11 @@
         <x-slot name="page_buttons">
             <x-button color="success" size="sm" icon="fa-plus" class="add-modal">Novo Produto</x-button>
         </x-slot>
+        <div class="row">
+            <x-select name="produto" id="filtro_produto" label="Produtos" :data="$produtos" cols="3" />
+            <x-select name="categoria" id="filtro_categoria" label="Categoria" :data="$categorias" cols="3" />
+            <x-select name="status" id="filtro_status" label="Status" :data="$status" cols="3" />
+        </div>
         <div class="card border-0 shadow-sm">
             <div class="card-body table-responsive">
                 <table class="table table-hover align-middle w-100" id="postTable" aria-describedby="pageTitle">
@@ -41,7 +46,14 @@
 
         const table = $('#postTable').DataTable({
             serverSide: true,
-            ajax: url + '/table_data',
+            ajax: {
+                url : url + '/table_data',
+                data: function (d) {
+                    d.produto = $('#filtro_produto').val();
+                    d.categoria = $('#filtro_categoria').val();
+                    d.status = $('#filtro_status').val();
+                },
+            },
             typeDetect: false,
             columns: [
                 { data: 'codigo' },
@@ -53,6 +65,10 @@
                 { data: 'buttons', orderable: false, className: 'text-end' },
             ],
             order: [[1, 'asc']],
+        });
+
+         $('#filtro_produto, #filtro_categoria, #filtro_status').on('change', function () {
+            table.draw();
         });
 
         $(document).on('click', '.add-modal', function () {

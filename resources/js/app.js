@@ -30,6 +30,7 @@ $(document).on('ajaxError', function (event, resposta) {
 });
 
 import DataTable from 'datatables.net-bs5';
+import 'datatables.net-buttons-bs5';
 
 DataTable.use($);
 
@@ -40,6 +41,7 @@ DataTable.util.object.assignDeep(DataTable.defaults, {
         info: 'Mostrando de _START_ até _END_ de _TOTAL_ registros',
         infoEmpty: 'Mostrando 0 até 0 de 0 registros',
         infoFiltered: '(Filtrados de _MAX_ registros)',
+        lengthLabels: { '-1': 'Todos' },
         lengthMenu: '_MENU_ registros por página',
         loadingRecords: 'Carregando...',
         search: 'Pesquisar:',

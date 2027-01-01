@@ -2,7 +2,7 @@
 @section('page-title', 'Registros de acesso')
 @section('content')
     <x-main>
-        <div class="row">
+        <div class="row d-print-none">
             <x-input name="data_inicio" label="De" type="date" cols="3" />
             <x-input name="data_fim" label="Até" type="date" cols="3" />
         </div>
@@ -28,6 +28,14 @@
         const url = 'registros_acesso';
 
         const table = $('#postTable').DataTable({
+            layout: {
+                topEnd: {
+                    buttons: [
+                        { text: 'Exportar PDF', action: () => window.print() },
+                    ],
+                },
+            },
+            lengthMenu: [10, 25, 50, 100, -1],
             serverSide: true,
             ajax: {
                 url: url + '/table_data',

@@ -24,6 +24,7 @@ class MovimentacoesController extends Controller
     {
         $return = [
             'tipos' => TipoMovimentacao::opcoes(),
+            'produtos' => $this->produto->doUsuario()->orderBy('nome')->pluck('nome', 'id'),
         ];
 
         return view('movimentacoes.index', $return);
@@ -64,6 +65,10 @@ class MovimentacoesController extends Controller
 
         if ($request->filled('tipo')) {
             $linhas->where('tipo', $request->input('tipo'));
+        }
+
+        if ($request->filled('produto')) {
+            $linhas->where('produto_id', $request->input('produto'));
         }
 
         $totalFiltered = $linhas->count();

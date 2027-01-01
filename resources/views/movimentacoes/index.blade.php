@@ -8,6 +8,7 @@
         <div class="row">
             <x-input name="data_inicio" label="De" type="date" cols="3" />
             <x-input name="data_fim" label="Até" type="date" cols="3" />
+            <x-select name="produto" id="filtro_produto" label="Produtos" :data="$produtos" cols="3" />
             <x-select name="tipo" id="filtro_tipo" label="Tipo" :data="$tipos" cols="3" />
         </div>
         <div class="card border-0 shadow-sm">
@@ -53,6 +54,7 @@
                     d.data_inicio = $('#data_inicio').val();
                     d.data_fim = $('#data_fim').val();
                     d.tipo = $('#filtro_tipo').val();
+                    d.produto = $('#filtro_produto').val();
                 },
             },
             columns: [
@@ -68,7 +70,7 @@
             order: [[0, 'desc']],
         });
 
-        $('#data_inicio, #data_fim, #filtro_tipo').on('change', function () {
+        $('#data_inicio, #data_fim, #filtro_tipo, #filtro_produto').on('change', function () {
             table.draw();
         });
 
